@@ -10,14 +10,16 @@ SCM <- function(save = TRUE) {
   shortName <- "SCM"
   cat(paste0('Processing ', projectName, '\n'))
 
-  m.link <- 'https://drive.google.com/open?id=18e3TuxWeTe7tUWgYWysQR40Pf_amXGWw'
+  #m.link <- 'https://drive.google.com/open?id=18e3TuxWeTe7tUWgYWysQR40Pf_amXGWw'
+  m.link <- 'https://drive.google.com/file/d/1OLbt7HVGzfnrTV_9OOtOY3nUnQORQAvz/view?usp=sharing'
   Meta <- getMetadataViaLink(m.link)
   if("Missing" %in% colnames(Meta)) {
     Meta <- Meta %>%
       filter(is.na(Missing) | Missing == FALSE) %>%
       select(-Missing)
   }
-  c.link <- 'https://drive.google.com/file/d/1fL0vCoPRTFyUR8146kuXLov6UvfWJErG/view?usp=sharing'
+  #c.link <- 'https://drive.google.com/file/d/1fL0vCoPRTFyUR8146kuXLov6UvfWJErG/view?usp=sharing'
+  c.link <- 'https://drive.google.com/file/d/1m2rsqq0xJXfs96l-MEPTI03gEXFoQiu7/view?usp=sharing'
   countData <- getCountsDataViaLinks(c.link)
 
   #move genes to rownames

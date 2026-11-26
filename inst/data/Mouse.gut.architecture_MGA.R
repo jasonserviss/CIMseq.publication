@@ -10,7 +10,9 @@ MGA <- function(save = TRUE) {
   shortName <- "MGA"
   cat(paste0('Processing ', projectName, '\n'))
   
-  m.link <- 'https://drive.google.com/open?id=18eCfbpbt5lagGz3gnz3Rs_T-BXe-Gwsu'
+  #m.link <- 'https://drive.google.com/open?id=18eCfbpbt5lagGz3gnz3Rs_T-BXe-Gwsu'
+  
+  m.link <- 'https://drive.google.com/file/d/10Hq1KLv8RmyThcFcMjgSfuyVGAl7Ihcw/view?usp=sharing'
   Meta <- getMetadataViaLink(m.link)
   if("Missing" %in% colnames(Meta)) {
     Meta <- Meta %>%
@@ -21,21 +23,55 @@ MGA <- function(save = TRUE) {
   prefix <- 'https://drive.google.com/file/d/'
   suffix <- '/view?usp=sharing'
   
+  #THESE ARE THE OLD LOCATIONS ON THE ENGELAB GOOGLE DRIVE
+  #short.id <- c(
+  #  '1y0CgZbSAK4TnVtozBPgVIpgTBeQZoEn3',
+  #  '1FFedVrk1ajeV4U4AI2Da37gH2pzfnNWi',
+  #  '1ztgojZRaMqb54tlLTiXyAMNy8Cso42On',
+  #  '1t6rycfkZRHEX1ZGnQ_stwawWDZu9Y-HZ',
+  #  '1P8nnel-jT8_6Qgrpg59Htmfo19-UDYXD',
+  #  '1g8qi6MRMygspluBNDdcEIqUnkcHoh3oJ',
+  #  '1d_EPDSIf5V7qsAvmFZOuWkjzxp0V4xiQ',
+  #  '1f4T1z6B5-Yph2QK1o2bWkeFh4e0h3JjX',
+  #  '12IdD7Z5WQ0qMxFBOUsO-CiftZj09kYOR',
+  #  '1rNyi3KAuTrQf5kgaKVyWLSRd7fLyTxbH',
+  #  '1k-wol_MoHp7kObRrhyVVJTvHClP6P84f',
+  #  '1vsaSqzR_whbJffSgsVm5YuHKfiBHL_Ke',
+  #  '1OVoKJGVZDMXRAX82vF-JPjBfIcQM3RpK',
+  #  '1tktL-51WY30eHw6Fa17fpEo1SHjxGwWI'
+  #)
+  
+  #THESE ARE THE NEW LOCATIONS ON SERVISS.TYLER.J@GMAIL.COM
+  #https://drive.google.com/file/d/1B67QPCUYmzJLhcmyUDiDIXci8sT7zdZB/view?usp=sharing
+  #https://drive.google.com/file/d/1ybWUZSwRF0r6OI3gs4F2g-HPCWlObbsM/view?usp=sharing
+  #https://drive.google.com/file/d/1zQd16iSbaFASCDFUbMmMqsio1s1ki3DS/view?usp=sharing
+  #https://drive.google.com/file/d/1fclb8mQThcTRzTNuxe2aOG32ziK4jnCo/view?usp=sharing
+  #https://drive.google.com/file/d/1lviK3iZcxPsEagYbJ1f_JmYmdvaP7j3J/view?usp=sharing
+  #https://drive.google.com/file/d/1mu5cOpKpYONfa75Iol-zxFzpROpPmucF/view?usp=sharing
+  #https://drive.google.com/file/d/1aD2fACRZ3xy_knvaJ51h-oEqSIjD-edK/view?usp=sharing
+  #https://drive.google.com/file/d/1iyKD_XcXFcUqgGMLM1Ef0pdojebNtR6O/view?usp=sharing
+  #https://drive.google.com/file/d/1aa_E4yyrawZ2g-y94BXqwOQPb9bwvkYr/view?usp=sharing
+  #https://drive.google.com/file/d/15Vw-25X_LZAPA6tdkEwq9Kc_95urn5UH/view?usp=sharing
+  #https://drive.google.com/file/d/1O3nEDGm9PGfiorHxCgkRRc_QBTOdDADG/view?usp=sharing
+  #https://drive.google.com/file/d/1x3ew-tGiaEDU-_YUbF89yZ7EJZDAXC68/view?usp=sharing
+  #https://drive.google.com/file/d/1AohfXTtOAdOI4Z5YJVEAW0m31QciBmKL/view?usp=sharing
+  #https://drive.google.com/file/d/1_D7BUPoDupZiSKuQ2Sm1XjShEDKh486D/view?usp=sharing
+  
   short.id <- c(
-    '1y0CgZbSAK4TnVtozBPgVIpgTBeQZoEn3',
-    '1FFedVrk1ajeV4U4AI2Da37gH2pzfnNWi',
-    '1ztgojZRaMqb54tlLTiXyAMNy8Cso42On',
-    '1t6rycfkZRHEX1ZGnQ_stwawWDZu9Y-HZ',
-    '1P8nnel-jT8_6Qgrpg59Htmfo19-UDYXD',
-    '1g8qi6MRMygspluBNDdcEIqUnkcHoh3oJ',
-    '1d_EPDSIf5V7qsAvmFZOuWkjzxp0V4xiQ',
-    '1f4T1z6B5-Yph2QK1o2bWkeFh4e0h3JjX',
-    '12IdD7Z5WQ0qMxFBOUsO-CiftZj09kYOR',
-    '1rNyi3KAuTrQf5kgaKVyWLSRd7fLyTxbH',
-    '1k-wol_MoHp7kObRrhyVVJTvHClP6P84f',
-    '1vsaSqzR_whbJffSgsVm5YuHKfiBHL_Ke',
-    '1OVoKJGVZDMXRAX82vF-JPjBfIcQM3RpK',
-    '1tktL-51WY30eHw6Fa17fpEo1SHjxGwWI'
+    '1B67QPCUYmzJLhcmyUDiDIXci8sT7zdZB',
+    '1ybWUZSwRF0r6OI3gs4F2g-HPCWlObbsM',
+    '1zQd16iSbaFASCDFUbMmMqsio1s1ki3DS',
+    '1fclb8mQThcTRzTNuxe2aOG32ziK4jnCo',
+    '1lviK3iZcxPsEagYbJ1f_JmYmdvaP7j3J',
+    '1mu5cOpKpYONfa75Iol-zxFzpROpPmucF',
+    '1aD2fACRZ3xy_knvaJ51h-oEqSIjD-edK',
+    '1iyKD_XcXFcUqgGMLM1Ef0pdojebNtR6O',
+    '1aa_E4yyrawZ2g-y94BXqwOQPb9bwvkYr',
+    '15Vw-25X_LZAPA6tdkEwq9Kc_95urn5UH',
+    '1O3nEDGm9PGfiorHxCgkRRc_QBTOdDADG',
+    '1x3ew-tGiaEDU-_YUbF89yZ7EJZDAXC68',
+    '1AohfXTtOAdOI4Z5YJVEAW0m31QciBmKL',
+    '1_D7BUPoDupZiSKuQ2Sm1XjShEDKh486D'
   )
   
   c.link <- paste(prefix, short.id, suffix, sep = "")
