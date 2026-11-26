@@ -59,15 +59,15 @@ RUN Rscript -e "BiocManager::install('S4Vectors', update = FALSE)"
 # Clone and install CIMseq
 RUN mkdir /home/jason
 RUN mkdir /home/jason/Github
-RUN git clone https://github.com/EngeLab/CIMseq.git --branch publication /home/jason/Github/CIMseq
+RUN git clone https://github.com/jasonserviss/CIMseq.git --branch publication /home/jason/Github/CIMseq
 RUN Rscript -e "devtools::install('/home/jason/Github/CIMseq', dependencies = FALSE)"
 
 # Clone and install CIMseq.publication (needed for data processing functions)
-RUN git clone https://github.com/EngeLab/CIMseq.publication.git /home/jason/Github/CIMseq.publication
+RUN git clone https://github.com/jasonserviss/CIMseq.publication.git /home/jason/Github/CIMseq.publication
 RUN Rscript -e "devtools::install('/home/jason/Github/CIMseq.publication', dependencies = FALSE)"
 
 # Run data scripts
 WORKDIR /home/jason/Github/CIMseq.publication
 
-#docker run -v $PWD:/home/jason/Github/CIMseq.publication cim-seq-publication Rscript -e "source('./inst/data/data.R')"
+
 #docker run -v $PWD:/home/jason/Github/CIMseq.publication cim-seq-publication Rscript -e "source('./inst/data/data.R'); source('./inst/analysis/runAnalysis.R')"
