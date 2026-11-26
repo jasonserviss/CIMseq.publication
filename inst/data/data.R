@@ -8,6 +8,8 @@ processRaw <- function(
   paths <- list.files(
     path = basePath, recursive = TRUE, pattern = '\\.R$', full.names = TRUE
   )
+  
+  dir.create("data")
 
   if(!is.null(ignore)) paths <- paths[!paths %in% ignore]
   funNames <- gsub(".*_(.*)\\.R", "\\1", basename(paths))
