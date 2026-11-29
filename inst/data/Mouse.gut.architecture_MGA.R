@@ -43,20 +43,7 @@ MGA <- function(save = TRUE) {
   #)
   
   #THESE ARE THE NEW LOCATIONS ON SERVISS.TYLER.J@GMAIL.COM
-  #https://drive.google.com/file/d/1B67QPCUYmzJLhcmyUDiDIXci8sT7zdZB/view?usp=sharing
-  #https://drive.google.com/file/d/1ybWUZSwRF0r6OI3gs4F2g-HPCWlObbsM/view?usp=sharing
-  #https://drive.google.com/file/d/1zQd16iSbaFASCDFUbMmMqsio1s1ki3DS/view?usp=sharing
-  #https://drive.google.com/file/d/1fclb8mQThcTRzTNuxe2aOG32ziK4jnCo/view?usp=sharing
-  #https://drive.google.com/file/d/1lviK3iZcxPsEagYbJ1f_JmYmdvaP7j3J/view?usp=sharing
-  #https://drive.google.com/file/d/1mu5cOpKpYONfa75Iol-zxFzpROpPmucF/view?usp=sharing
-  #https://drive.google.com/file/d/1aD2fACRZ3xy_knvaJ51h-oEqSIjD-edK/view?usp=sharing
-  #https://drive.google.com/file/d/1iyKD_XcXFcUqgGMLM1Ef0pdojebNtR6O/view?usp=sharing
-  #https://drive.google.com/file/d/1aa_E4yyrawZ2g-y94BXqwOQPb9bwvkYr/view?usp=sharing
-  #https://drive.google.com/file/d/15Vw-25X_LZAPA6tdkEwq9Kc_95urn5UH/view?usp=sharing
-  #https://drive.google.com/file/d/1O3nEDGm9PGfiorHxCgkRRc_QBTOdDADG/view?usp=sharing
-  #https://drive.google.com/file/d/1x3ew-tGiaEDU-_YUbF89yZ7EJZDAXC68/view?usp=sharing
-  #https://drive.google.com/file/d/1AohfXTtOAdOI4Z5YJVEAW0m31QciBmKL/view?usp=sharing
-  #https://drive.google.com/file/d/1_D7BUPoDupZiSKuQ2Sm1XjShEDKh486D/view?usp=sharing
+
   
   short.id <- c(
     '1B67QPCUYmzJLhcmyUDiDIXci8sT7zdZB',
