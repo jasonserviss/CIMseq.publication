@@ -10,8 +10,6 @@
 
 \item{singlet.ercc}{matrix; A matrix with singlet ERCC counts.}
 
-\item{multiplets}{matrix; A matrix with multiplet counts.}
-
 \item{multiplets}{matrix; A matrix with multiplet ERCC counts.}
 
 \item{markers}{data.frame; Output from \code{\link[Seurat]{FindAllMarkers}}

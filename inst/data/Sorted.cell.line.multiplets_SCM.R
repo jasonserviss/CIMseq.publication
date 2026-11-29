@@ -11,7 +11,8 @@ SCM <- function(save = TRUE) {
   cat(paste0('Processing ', projectName, '\n'))
 
   #m.link <- 'https://drive.google.com/open?id=18e3TuxWeTe7tUWgYWysQR40Pf_amXGWw'
-  m.link <- 'https://drive.google.com/file/d/1OLbt7HVGzfnrTV_9OOtOY3nUnQORQAvz/view?usp=sharing'
+  #m.link <- 'https://drive.google.com/file/d/1OLbt7HVGzfnrTV_9OOtOY3nUnQORQAvz/view?usp=sharing'
+  m.link <- 'https://drive.google.com/uc?export=download&id=1OLbt7HVGzfnrTV_9OOtOY3nUnQORQAvz'
   Meta <- getMetadataViaLink(m.link)
   if("Missing" %in% colnames(Meta)) {
     Meta <- Meta %>%

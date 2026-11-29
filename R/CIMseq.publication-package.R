@@ -6,7 +6,6 @@
 #'
 #' @name CIMseq.publication-package
 #' @aliases CIMseq.publication-package CIMseq.publication
-#' @docType package
 #' @author Author: Jason T. Serviss
 #' @keywords package
 #'

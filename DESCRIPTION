@@ -2,7 +2,7 @@ Package: CIMseq.publication
 Title: The CIMseq.publication package reproduces the figures associated with the CIMseq publication
 Version: 0.0.1
 Authors@R: c(
-    person("Jason T.", "Serviss", email = "Jason.serviss@ki.se", role = c("aut", "cre"), comment = c(ORCID = 0000-0002-5778-7014)),
+    person("Jason T.", "Serviss", email = "Jason.serviss@ki.se", role = c("aut", "cre"), comment = c(ORCID = "0000-0002-5778-7014")),
     person("Martin", "Enge", email = "Martin.Enge@ki.se", role = c("aut"))
     )
 Author: Jason T. Serviss [aut, cre],
@@ -26,6 +26,6 @@ Imports:
 License: GPL-3
 Encoding: UTF-8
 LazyData: true
-RoxygenNote: 6.1.1
 Suggests: testthat
 Remotes: EngeLab/CIMseq@publication
+Config/roxygen2/version: 8.1.1

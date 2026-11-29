@@ -12,7 +12,8 @@ MGA <- function(save = TRUE) {
   
   #m.link <- 'https://drive.google.com/open?id=18eCfbpbt5lagGz3gnz3Rs_T-BXe-Gwsu'
   
-  m.link <- 'https://drive.google.com/file/d/10Hq1KLv8RmyThcFcMjgSfuyVGAl7Ihcw/view?usp=sharing'
+  #m.link <- 'https://drive.google.com/file/d/10Hq1KLv8RmyThcFcMjgSfuyVGAl7Ihcw/view?usp=sharing'
+  m.link <- 'https://drive.google.com/uc?export=download&id=10Hq1KLv8RmyThcFcMjgSfuyVGAl7Ihcw'
   Meta <- getMetadataViaLink(m.link)
   if("Missing" %in% colnames(Meta)) {
     Meta <- Meta %>%
@@ -74,7 +75,9 @@ MGA <- function(save = TRUE) {
     '1_D7BUPoDupZiSKuQ2Sm1XjShEDKh486D'
   )
   
-  c.link <- paste(prefix, short.id, suffix, sep = "")
+  prefix <- 'https://drive.google.com/uc?export=download&id='
+  c.link <- paste(prefix, short.id, sep = "")
+  #c.link <- paste(prefix, short.id, suffix, sep = "")
   
   countData <- getCountsDataViaLinks(c.link)
   colnames(countData) <- renameMgfpSamples(colnames(countData))

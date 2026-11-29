@@ -12,24 +12,27 @@
 #'
 NULL
 #' @export
-#' @importFrom googledrive drive_get drive_download drive_auth_config as_id
-#' @importFrom purrr map2 map reduce
+#' @importFrom purrr map reduce
 #' @importFrom dplyr full_join
-#' @importFrom utils read.table
+#' @importFrom utils read.delim
 
 getCountsDataViaLinks <- function(links) {
-  drive_auth_config(active = FALSE)
-  countsFiles <- drive_get(as_id(links))$name
-  localPaths <- file.path(tempdir(), countsFiles)
+  #drive_auth_config(active = FALSE)
+  #countsFiles <- drive_get(as_id(links))$name
+  #localPaths <- file.path(tempdir(), countsFiles)
   
   #download
-  trash <- purrr::map2(links, localPaths, function(fp, lp) {
-    googledrive::drive_download(as_id(fp), lp, overwrite = TRUE)
-  })
-  rm(trash)
+  #trash <- purrr::map2(links, localPaths, function(fp, lp) {
+  #  googledrive::drive_download(as_id(fp), lp, overwrite = TRUE)
+  #})
+  #rm(trash)
   
   #load counts
-  loaded <- purrr::map(localPaths, utils::read.table, header = TRUE, sep = "\t")
+  #loaded <- purrr::map(localPaths, utils::read.table, header = TRUE, sep = "\t")
+  loaded <- purrr::map(links, function(l) {
+      df <- read.delim(l)
+      df
+  })
   purrr::reduce(loaded, dplyr::full_join, by = "HGN")
 }
 
@@ -48,17 +51,19 @@ getCountsDataViaLinks <- function(links) {
 #'
 NULL
 #' @export
-#' @importFrom googledrive drive_get drive_download as_id
-#' @importFrom readr read_tsv
+#' @importFrom utils read.delim
 #' @importFrom tibble as_tibble
 
 getMetadataViaLink <- function(link) {
-  drive_auth_config(active = FALSE)
-  
-  name <- googledrive::drive_get(as_id(link))$name
-  localpath <- file.path(tempdir(), name)
-  googledrive::drive_download(as_id(link), localpath, overwrite = TRUE)
-  as_tibble(read.table(localpath, stringsAsFactors = FALSE))
+  #drive_auth_config(active = FALSE)
+  #name <- googledrive::drive_get(as_id(link))$name
+  #name <- "metadata"
+  #localpath <- file.path(tempdir(), name)
+  #googledrive::drive_download(as_id(link), localpath, overwrite = TRUE)
+  #download.file(link, destfile=localpath, mode='wb')
+  #as_tibble(read.table(localpath, stringsAsFactors = FALSE))
+  df <- read.delim(link)
+  as_tibble(df)
 }
 
 #' Rename GFP mouse samples.
