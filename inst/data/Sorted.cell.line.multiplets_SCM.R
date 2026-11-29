@@ -20,7 +20,8 @@ SCM <- function(save = TRUE) {
       select(-Missing)
   }
   #c.link <- 'https://drive.google.com/file/d/1fL0vCoPRTFyUR8146kuXLov6UvfWJErG/view?usp=sharing'
-  c.link <- 'https://drive.google.com/file/d/1m2rsqq0xJXfs96l-MEPTI03gEXFoQiu7/view?usp=sharing'
+  #c.link <- 'https://drive.google.com/file/d/1m2rsqq0xJXfs96l-MEPTI03gEXFoQiu7/view?usp=sharing'
+  c.link <- 'https://drive.google.com/uc?export=download&id=1m2rsqq0xJXfs96l-MEPTI03gEXFoQiu7'
   countData <- getCountsDataViaLinks(c.link)
 
   #move genes to rownames
